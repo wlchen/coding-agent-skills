@@ -23,7 +23,7 @@ Use `change-evidence` for the risk level, tests and report of each change. Use `
    - Decisions and assumptions
    - Blocked items
 
-Ask the user questions only now, all together, and only where a wrong guess would be expensive. Estimate slow test runs now too, and get the go-ahead for any total over an hour with the same questions. If a longer run turns out to be needed later, do not wait for an answer: run the affected cases that fit in the approved time, continue, and report the rest as not verified. After this point, take the simplest reasonable option and record it under Decisions.
+Ask the user questions only now, all together, and only where a wrong guess would be expensive. Estimate slow test runs now too, and get the go-ahead for any total over an hour with the same questions. If a longer run turns out to be needed later, do not wait for an answer: run the affected cases that fit in the approved time (one hour if none was agreed), continue, and report the rest as not verified. After this point, take the simplest reasonable option and record it under Decisions.
 
 ## 2. Work loop (repeat for each task)
 
