@@ -41,3 +41,7 @@ interfaces), back it with a check the agent cannot skip: a hook of that agent, a
   Each skill says the repo's own rules win where they are stricter.
 - The skills are used with Git and SVN: name both where they differ.
 - Prefer a check in code (a hook, a test, CI) to another sentence here.
+
+## Licence
+
+[MIT](LICENSE). Copy the skills, change them, and use them with any agent.
