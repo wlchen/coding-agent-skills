@@ -33,7 +33,7 @@ When unsure, choose the higher level. If the risk rises during the work, say so 
 
 - For a bug, first write a test that reproduces it and see it fail.
 - Check the values, state or output that matter. Exit code 0, "no exception" and "a file was created" are not enough.
-- Make sure that an engine error, an empty result or a missing file makes the test fail.
+- Make sure that an error from a dependency, an empty result or a missing file makes the test fail.
 - Take expected values from the requirement, a known-correct source or a person. Never copy them from the new code's output without saying so.
 - Confirm that the test is really run by the project's normal test command or CI.
 

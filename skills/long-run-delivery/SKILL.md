@@ -27,7 +27,7 @@ Ask the user questions only now, all together, and only where a wrong guess woul
 
 ## 2. Work loop (repeat for each task)
 
-1. Re-read `PROGRESS.md`. After losing context or starting a new session, also read `git log` and `git status` first.
+1. Re-read `PROGRESS.md`. After losing context or starting a new session, also read the version control log and status first.
 2. Take the next unchecked task.
 3. Write or update a test that fails for the right reason, where the code can be tested.
 4. Make the smallest change that satisfies it. Follow the patterns already in the codebase.

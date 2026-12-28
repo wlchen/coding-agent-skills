@@ -46,7 +46,7 @@ Give an independent reviewer (a fresh subagent, a second agent session, or a per
 
 ## 6. Write the change request
 
-Save it in `docs/change-requests/`, using `TEMPLATE.md` there if it exists. Add a heading for any item below that the template lacks. Include:
+Save it where the repo's instructions say; if they say nothing, in `docs/change-requests/`. Use the repo's template if there is one. Add a heading for any item below that the template lacks. Include:
 - The need
 - Interface before and after, as code
 - Affected callers and modules
