@@ -57,7 +57,7 @@ When unsure, choose the higher level. If the risk rises during the work, say so 
 ## 3. Prove the test can fail
 
 For medium and high risk:
-1. Copy the file, including uncommitted edits, to a temporary folder outside the repo. Do not use `git stash`: it is shared by all worktrees.
+1. Copy the file, including uncommitted edits, to a temporary folder outside the repo. Do not use `git stash`: all worktrees of a repo share it.
 2. Break the changed behaviour in one small, realistic way, such as a flipped condition, a shifted value or a skipped step.
 3. Run the test. It must fail because of that break, not because of a build or setup error.
 4. Restore the file, confirm that the diff matches the saved state, and run the test again.
@@ -68,7 +68,7 @@ If the test stays green, it proves nothing: fix the test. A test already seen fa
 
 1. Run the build, the tests, and the static analysis the project has.
 2. Read the full diff. Remove unrelated edits. If it is too large to explain in a few sentences, split it. About 300 changed lines, not counting generated files, is a prompt to consider this.
-3. For medium and high risk, have a fresh subagent review it read-only. Give it the requirement and the diff, not your reasoning. Ask for a concrete trigger for each problem it reports.
+3. For medium and high risk, have an independent reviewer look at it read-only: a fresh subagent, a second agent session, or a person. Give it the requirement and the diff, not your reasoning. Ask for a concrete trigger for each problem it reports.
 4. Check each reported problem before acting on it. Fix the real ones and rerun the tests.
 
 If no independent reviewer is available, say that this step was not done. AI review does not replace the person's approval for high-risk changes.

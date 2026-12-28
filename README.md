@@ -1,7 +1,7 @@
-# Coding skills for Claude
+# Coding agent skills
 
-The skills that govern how Claude changes code. This repo is the one place they are edited; every other copy is
-made from here.
+Skills that govern how a coding agent changes code, whichever agent it is. This repo is the one place they are
+edited; every other copy is made from here.
 
 | Skill | Use |
 |---|---|
@@ -11,19 +11,33 @@ made from here.
 
 The three refer to each other by name, so keep the names.
 
+## Using them
+
+Each skill is one folder with a `SKILL.md`: markdown with a `name` and a `description` at the top.
+
+- **An agent that loads skill folders:** copy `skills/<name>/` to where that agent looks for skills, for one project
+  or for all of yours. For Claude Code that is `.claude/skills/` in a project, or an upload to your account.
+- **Any other agent:** copy the folders into the project and add lines like these to the file the agent reads its
+  instructions from (`AGENTS.md` or similar):
+
+  ```markdown
+  Before changing code, read and follow skills/change-evidence/SKILL.md.
+  For a long unattended task, also follow skills/long-run-delivery/SKILL.md.
+  Before changing a public interface or a second module, follow skills/interface-change-review/SKILL.md.
+  ```
+
+A skill states a rule; it does not enforce it. Where a rule must hold (one module per piece of work, frozen
+interfaces), back it with a check the agent cannot skip: a hook of that agent, a pre-commit hook or CI.
+
 ## Changing a skill
 
 1. Edit `skills/<name>/SKILL.md` here and commit.
-2. Copy it to where it is used:
-   - **Claude account** (all your sessions): upload the skill folder again in Claude's settings, replacing the old one.
-   - **A project** (everyone who works in it): copy the folder to that project's `.claude/skills/<name>/`.
-
-A project copy that differs from this repo is out of date. Do not edit it there.
+2. Copy it again to every place it is used. A copy that differs from this repo is out of date; do not edit it there.
 
 ## Rules for the text
 
-- The skills are used in several repos and with Git and SVN: keep project names, paths and commands out of them.
-  What one project needs goes in that project's `CLAUDE.md`. Each skill says the repo's own rules win where they
-  are stricter.
-- Prefer a check in code (a hook, a test, CI) to another sentence here. A skill states the rule; it does not
-  enforce it.
+- Nothing that only one agent has, and no project names, paths or commands in a skill. Say "the repo's instructions", "an independent
+  reviewer", "a guard or approval file". What one project or one agent needs goes in that project's instruction file.
+  Each skill says the repo's own rules win where they are stricter.
+- The skills are used with Git and SVN: name both where they differ.
+- Prefer a check in code (a hook, a test, CI) to another sentence here.

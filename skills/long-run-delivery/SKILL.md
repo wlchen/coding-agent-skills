@@ -11,7 +11,7 @@ Use `change-evidence` for the risk level, tests and report of each change. Use `
 
 ## 1. Set up (before editing code)
 
-1. Read CLAUDE.md and the code the task touches.
+1. Read the repo's instructions for agents (`AGENTS.md`, `CLAUDE.md` or similar) and the code the task touches.
 2. Find the real build, test and lint commands. Run them once and record the baseline, including failures that already exist.
 3. If there is no automated check for the behaviour being changed, creating one is the first task.
 4. Create a work branch if on the main branch.
@@ -27,14 +27,14 @@ Ask the user questions only now, all together, and only where a wrong guess woul
 
 ## 2. Work loop (repeat for each task)
 
-1. Re-read `PROGRESS.md`. After a context compaction or a new session, also read `git log` and `git status` first.
+1. Re-read `PROGRESS.md`. After losing context or starting a new session, also read `git log` and `git status` first.
 2. Take the next unchecked task.
 3. Write or update a test that fails for the right reason, where the code can be tested.
 4. Make the smallest change that satisfies it. Follow the patterns already in the codebase.
 5. Run build, tests and lint. Fix the cause of any failure.
 6. Read the diff. Remove debug code, dead code and unrelated edits.
-7. Commit with a clear message if the user or CLAUDE.md allows commits. Never push, merge or release unless asked. An SVN commit goes straight to the shared server, so make one only when asked. Leave `PROGRESS.md` out of commits.
-   Committing does not reset the scope: where the repo limits work to one module, the limit covers the whole run, not each commit. A task in another module needs approval first, even if no hook blocks it.
+7. Commit with a clear message if the user or the repo's instructions allow commits. Never push, merge or release unless asked. An SVN commit goes straight to the shared server, so make one only when asked. Leave `PROGRESS.md` out of commits.
+   Committing does not reset the scope: where the repo limits work to one module, the limit covers the whole run, not each commit. A task in another module needs approval first, even if nothing blocks it.
 8. Update `PROGRESS.md`, then continue to the next task without waiting for approval.
 
 ## 3. When stuck
@@ -56,7 +56,7 @@ Ask the user questions only now, all together, and only where a wrong guess woul
 
 1. Do a full rebuild with the build tool's own clean or rebuild target, or in a new build folder, then run all tests and lint. Never delete untracked or ignored files to get a clean state (no `git clean`, no `svn cleanup --remove-unversioned`): they can be models, data or local settings. Show the commands and their results in the conversation.
 2. Run the application and exercise the changed behaviour when possible. First check whether starting it changes anything outside the work folder, such as registering itself with another program. If it does, ask first or report this step as not done.
-3. Have a fresh subagent review the full diff against the acceptance criteria, looking for bugs, missing requirements and regressions. Give it the criteria and the diff, not your own conclusions.
+3. Have an independent reviewer (a fresh subagent, a second agent session, or a person) review the full diff against the acceptance criteria, looking for bugs, missing requirements and regressions. Give it the criteria and the diff, not your own conclusions.
 4. Fix the confirmed problems, then repeat step 1.
 5. Check each acceptance criterion against its evidence.
 6. Move the decisions and blocked items from `PROGRESS.md` into the final report. If this run created the file and nothing is left to do, delete it. If work remains, keep it and say so.

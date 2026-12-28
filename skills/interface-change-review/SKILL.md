@@ -42,7 +42,7 @@ For C and C++ libraries, also check binary compatibility: exported names, callin
 
 ## 5. Get an opposing review
 
-Give a fresh subagent only the old interface, the proposed interface, the stated need and the caller list. Do not include your own reasoning. Ask it to argue against the change, find callers that would break, and suggest a smaller alternative. Answer each point, or revise the proposal.
+Give an independent reviewer (a fresh subagent, a second agent session, or a person) only the old interface, the proposed interface, the stated need and the caller list. Do not include your own reasoning. Ask it to argue against the change, find callers that would break, and suggest a smaller alternative. Answer each point, or revise the proposal.
 
 ## 6. Write the change request
 
@@ -63,7 +63,7 @@ Do not edit the interface, its contract tests or the approval settings until a p
 
 Tell the person how to approve:
 1. Set the request's status to approved, with their name and the date.
-2. If the repo has `.claude/module-guard.json`, add the listed files to `approved_files`. Only a person edits that file.
+2. If the repo has a guard or approval file that blocks these edits, add the listed files to it, as the repo's instructions describe. Only a person edits that file.
 3. After the change is merged, remove those entries, so that the approval ends with the change. Remind them of this in the final report.
 
 After approval, make only the approved change. If the implementation needs something different, return to step 4.
